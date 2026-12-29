@@ -1,4 +1,0 @@
-Follow AGENTS.md and PROTOCOL.md for every non-trivial reasoning, math, science, logic, or data-fitting task. Role prompts are in agents/.
-Do not compute non-trivial math, unit checks, proofs, or formula fits mentally. Run them through the newton-engine MCP tools or the `newton` CLI and quote the output.
-Label results as verified, consistent, survived_fuzzing, survived_testing, fitted, found, conserved, or falsified. Never treat survived_fuzzing, survived_testing, fitted, or found as proof. A formula that survives holdout testing is a hypothesis until it predicts new data.
-Record every hypothesis in the ledger, including failed ones.
