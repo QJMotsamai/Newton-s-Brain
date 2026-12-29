@@ -1,0 +1,29 @@
+# newton-engine
+
+> A discovery and verification toolkit for LLM agents. The model proposes hypotheses and formulas. The engine checks them with deterministic tools: SymPy exact math, dimensional analysis, Z3 proofs, counterexample fuzzing, formula search with held-out validation, invariant discovery along trajectories, simulation, and an append-only hypothesis ledger. It verifies math, units, logic, and simulations. It does not establish physical truth.
+
+## Core files
+
+- [ATTACH.md](ATTACH.md): how to attach this repo to a chat (clone, MCP, attached bundle, or HTTP API), with paste-in prompts.
+- [PROTOCOL.md](PROTOCOL.md): discovery loop, formula discovery, invariant discovery, tool-result meanings, tool name map. Read this first.
+- [AGENTS.md](AGENTS.md): CLI bootstrap and command reference for terminal agents.
+- [GEMINI.md](GEMINI.md): instructions for Gemini CLI and Gemini agents.
+- [agents/first_principles.md](agents/first_principles.md), [agents/theorist.md](agents/theorist.md), [agents/falsifier.md](agents/falsifier.md), [agents/synthesizer.md](agents/synthesizer.md): role prompts for each step of the loop.
+- [newton_bundle.py](newton_bundle.py): single-file, standard-library-only subset for web chat sandboxes.
+- `newton-agent` (`src/newton_engine/llm_runner.py`): tool-calling runner for any OpenAI-compatible endpoint or Anthropic, standard library only.
+
+## Tools
+
+- `verify_math`: exact symbolic math (simplify, equivalent, solve, diff, integrate)
+- `check_dimensions`: unit consistency (necessary condition, not proof)
+- `check_logic`: Z3 proof or counterexample (`verified` / `falsified` / `unknown` / `vacuous`)
+- `fuzz_logic`: counterexample search (can falsify, cannot verify)
+- `discover_law` / `discover_law_nd`: empirical fits ranked by BIC (`fitted`)
+- `search_formulas`: formula search over supplied features, with unit pruning and held-out validation (`survived_testing`, `no_generalizing_formula`, `truncated` flag)
+- `evaluate_candidate_formulas`: tests proposed formulas for units, data domain, held-out fit, and domain failures
+- `check_invariants`: is each candidate expression constant along a trajectory (`conserved` / `not_conserved`)
+- `discover_invariants`: linear combinations of basis terms that are constant along a trajectory (`found` / `none_found`)
+- `run_simulation`: isolated Python simulation (not a full security sandbox)
+- `adversarial_audit_plan`: falsification checklist generator
+- `log_hypothesis` / `update_hypothesis` / `get_discovery_ledger`: append-only ledger, with `parent_id` support
+- `get_hypothesis_tree` / `get_surviving_paths`: ledger as a tree, and root-to-survivor chains
