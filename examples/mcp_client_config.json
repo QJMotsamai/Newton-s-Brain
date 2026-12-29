@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "newton-engine": {
+      "command": "newton-engine",
+      "args": []
+    }
+  }
+}
